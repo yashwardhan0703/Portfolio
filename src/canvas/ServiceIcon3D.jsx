@@ -1,38 +1,69 @@
 import { Canvas, useFrame } from "@react-three/fiber";
+import { Float } from "@react-three/drei";
 import { useRef } from "react";
+import { FaAws, FaDocker, FaGitAlt } from "react-icons/fa";
+import { SiKubernetes, SiTerraform, SiPrometheus } from "react-icons/si";
 
-function RotatingShape({ type }) {
+function DevOpsIcon({ type }) {
   const ref = useRef();
 
-  useFrame(() => {
-    ref.current.rotation.y += 0.01;
-    ref.current.rotation.x += 0.005;
+  useFrame((state, delta) => {
+    ref.current.rotation.y += delta * 0.5;
+    ref.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.1;
   });
 
-  return (
-    <mesh ref={ref}>
-      {type === "sphere" && <sphereGeometry args={[0.6, 32, 32]} />}
-      {type === "cube" && <boxGeometry args={[0.9, 0.9, 0.9]} />}
-      {type === "torus" && <torusGeometry args={[0.55, 0.2, 16, 32]} />}
+  const getColor = () => {
+    switch (type) {
+      case "aws":
+        return "#3b82f6";
+      case "docker":
+        return "#22d3ee";
+      case "kubernetes":
+        return "#8b5cf6";
+      case "terraform":
+        return "#3b82f6";
+      case "prometheus":
+        return "#22d3ee";
+      default:
+        return "#3b82f6";
+    }
+  };
 
-      <meshStandardMaterial
-        color="#38bdf8"
-        metalness={0.7}
-        roughness={0.25}
-        emissive="#38bdf8"
-        emissiveIntensity={0.25}
-      />
-    </mesh>
+  return (
+    <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
+      <mesh ref={ref} scale={1.8}>
+        {type === "aws" && <FaAws />}
+        {type === "docker" && <FaDocker />}
+        {type === "kubernetes" && <SiKubernetes />}
+        {type === "terraform" && <SiTerraform />}
+        {type === "prometheus" && <SiPrometheus />}
+        {type === "git" && <FaGitAlt />}
+
+        <meshStandardMaterial
+          color={getColor()}
+          metalness={0.8}
+          roughness={0.2}
+          emissive={getColor()}
+          emissiveIntensity={0.3}
+        />
+      </mesh>
+    </Float>
   );
 }
 
-export default function ServiceIcon3D({ type = "sphere" }) {
+export default function ServiceIcon3D({ type = "aws" }) {
   return (
     <div className="w-14 h-14">
-      <Canvas camera={{ position: [0, 0, 3] }}>
-        <ambientLight intensity={0.6} />
+      <Canvas
+        camera={{ position: [0, 0, 3] }}
+        dpr={[1, 2]}
+        gl={{ antialias: true, alpha: true }}
+        frameloop="always"
+      >
+        <ambientLight intensity={0.8} />
         <directionalLight position={[3, 3, 3]} intensity={1} />
-        <RotatingShape type={type} />
+        <pointLight position={[-3, -3, 3]} intensity={0.5} color="#8b5cf6" />
+        <DevOpsIcon type={type} />
       </Canvas>
     </div>
   );

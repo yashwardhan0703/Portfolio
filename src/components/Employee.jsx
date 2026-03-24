@@ -23,12 +23,12 @@ const team = [
     github: "#",
   },
   {
-    name: "Vishal Dhakad",
+    name: "Yashwardhan Shakya",
     role: "Frontend Developer",
     image: vishal,
     tech: ["React", "Tailwind", "UI/UX"],
-    linkedin: "https://www.linkedin.com/in/vishal-dhakad-3a6a8730a/",
-    github: "https://github.com/Vishaldhakad88",
+    linkedin: "https://www.linkedin.com/in/yashwardhan-shakya-827578183/",
+    github: "https://github.com/yashwardhan0703",
   },
   {
     name: "Suman Rathore",

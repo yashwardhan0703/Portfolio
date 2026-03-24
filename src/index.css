@@ -1,1 +1,69 @@
 @import "tailwindcss";
+
+/* Performance optimizations for scroll and animations */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  /* Prevent layout shift on load */
+  width: 100%;
+  position: relative;
+}
+
+/* Ensure sections render correctly on initial load */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Fix for initial render alignment */
+section {
+  position: relative;
+  transform: translateZ(0);
+}
+
+/* Hardware acceleration for animated elements */
+canvas {
+  contain: layout;
+  display: block;
+}
+
+/* Reduce paint work on static sections */
+section {
+  contain: layout style;
+}
+
+/* Optimize animated elements */
+.motion-safe {
+  will-change: transform;
+}
+
+/* Prevent layout shift on hover animations */
+.backdrop-blur-xl {
+  will-change: auto;
+}
+
+/* Ensure 3D canvas renders properly */
+[class*="HeroCanvas"],
+[class*="ServiceIcon"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth scrolling with reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

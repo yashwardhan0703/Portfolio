@@ -3,40 +3,55 @@ import { Html, Float, MeshDistortMaterial, Sphere } from "@react-three/drei";
 import { useRef, useMemo } from "react";
 import * as THREE from "three";
 import {
-  FaHtml5,
-  FaCss3Alt,
-  FaReact,
-  FaNodeJs,
+  FaAws,
+  FaDocker,
   FaGitAlt,
   FaGithub,
-  FaNpm,
+  FaLinux,
+  FaPython,
 } from "react-icons/fa";
 import {
-  SiJavascript,
-  SiTypescript,
-  SiExpress,
+  SiKubernetes,
+  SiTerraform,
+  SiAnsible,
+  SiJenkins,
+  SiGithubactions,
+  SiPrometheus,
+  SiGrafana,
+  SiRedis,
+  SiNginx,
+  SiAmazonec2,
+  SiAmazoncloudwatch,
   SiMongodb,
-  SiTailwindcss,
-  SiPostman,
-  SiVite,
+  SiPostgresql,
 } from "react-icons/si";
 
-const techs = [
-  { name: "HTML5", icon: FaHtml5, color: "#f97316" },
-  { name: "CSS3", icon: FaCss3Alt, color: "#14b8a6" },
-  { name: "JavaScript", icon: SiJavascript, color: "#f97316" },
-  { name: "React", icon: FaReact, color: "#14b8a6" },
-  { name: "Node.js", icon: FaNodeJs, color: "#f97316" },
-  { name: "Express", icon: SiExpress, color: "#14b8a6" },
-  { name: "MongoDB", icon: SiMongodb, color: "#f97316" },
-  { name: "TypeScript", icon: SiTypescript, color: "#14b8a6" },
-  { name: "Tailwind", icon: SiTailwindcss, color: "#f97316" },
-  { name: "Git", icon: FaGitAlt, color: "#14b8a6" },
-  { name: "GitHub", icon: FaGithub, color: "#f97316" },
-  { name: "Postman", icon: SiPostman, color: "#14b8a6" },
-  { name: "NPM", icon: FaNpm, color: "#f97316" },
-  { name: "Vite", icon: SiVite, color: "#14b8a6" },
+const devopsTools = [
+  { name: "AWS", icon: FaAws, color: "#3b82f6" },
+  { name: "Docker", icon: FaDocker, color: "#22d3ee" },
+  { name: "Kubernetes", icon: SiKubernetes, color: "#8b5cf6" },
+  { name: "Terraform", icon: SiTerraform, color: "#3b82f6" },
+  { name: "Ansible", icon: SiAnsible, color: "#22d3ee" },
+  { name: "Jenkins", icon: SiJenkins, color: "#8b5cf6" },
+  { name: "GitHub Actions", icon: SiGithubactions, color: "#3b82f6" },
+  { name: "Prometheus", icon: SiPrometheus, color: "#22d3ee" },
+  { name: "Grafana", icon: SiGrafana, color: "#8b5cf6" },
+  { name: "Git", icon: FaGitAlt, color: "#3b82f6" },
+  { name: "GitHub", icon: FaGithub, color: "#22d3ee" },
+  { name: "Linux", icon: FaLinux, color: "#8b5cf6" },
+  { name: "Python", icon: FaPython, color: "#3b82f6" },
+  { name: "Nginx", icon: SiNginx, color: "#22d3ee" },
+  { name: "Redis", icon: SiRedis, color: "#8b5cf6" },
+  { name: "MongoDB", icon: SiMongodb, color: "#3b82f6" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#22d3ee" },
+  { name: "EC2", icon: SiAmazonec2, color: "#8b5cf6" },
+  { name: "CloudWatch", icon: SiAmazoncloudwatch, color: "#3b82f6" },
 ];
+
+// Reduced count for better performance
+const TECH_ICON_COUNT = 30;
+const PARTICLE_COUNT = 50;
+const CONNECTION_COUNT = 8;
 
 function GlowingSphere() {
   const meshRef = useRef();
@@ -50,13 +65,13 @@ function GlowingSphere() {
     <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
       <Sphere ref={meshRef} args={[1.2, 64, 64]} scale={1}>
         <MeshDistortMaterial
-          color="#f97316"
+          color="#3b82f6"
           attach="material"
           distort={0.4}
           speed={2}
           roughness={0.2}
           metalness={0.8}
-          emissive="#f97316"
+          emissive="#3b82f6"
           emissiveIntensity={0.3}
         />
       </Sphere>
@@ -70,9 +85,8 @@ function TechIconOrbit({ mouse }) {
   const iconPositions = useMemo(() => {
     const arr = [];
     const radius = 2.2;
-    const totalIcons = 80;
 
-    for (let i = 0; i < totalIcons; i++) {
+    for (let i = 0; i < TECH_ICON_COUNT; i++) {
       const phi = Math.acos(2 * Math.random() - 1);
       const theta = 2 * Math.PI * Math.random();
 
@@ -80,11 +94,11 @@ function TechIconOrbit({ mouse }) {
       const y = radius * Math.cos(phi);
       const z = radius * Math.sin(phi) * Math.sin(theta);
 
-      const techIndex = i % techs.length;
+      const toolIndex = i % devopsTools.length;
 
       arr.push({
         position: [x, y, z],
-        tech: techs[techIndex],
+        tool: devopsTools[toolIndex],
       });
     }
     return arr;
@@ -99,7 +113,7 @@ function TechIconOrbit({ mouse }) {
   return (
     <group ref={groupRef}>
       {iconPositions.map((item, i) => {
-        const Icon = item.tech.icon;
+        const Icon = item.tool.icon;
         return (
           <Html
             key={i}
@@ -108,7 +122,7 @@ function TechIconOrbit({ mouse }) {
             style={{ pointerEvents: "none" }}
           >
             <div
-              style={{ color: item.tech.color }}
+              style={{ color: item.tool.color }}
               className="opacity-70 hover:opacity-100 transition-opacity"
             >
               <Icon size={14} />
@@ -137,7 +151,7 @@ function ConnectionArcs() {
       );
     };
 
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < CONNECTION_COUNT; i++) {
       const start = randomPoint();
       const end = randomPoint();
       const mid = start.clone().add(end).multiplyScalar(0.5);
@@ -145,7 +159,7 @@ function ConnectionArcs() {
 
       list.push({
         curve: new THREE.QuadraticBezierCurve3(start, mid, end),
-        color: i % 2 === 0 ? "#f97316" : "#14b8a6",
+        color: i % 2 === 0 ? "#3b82f6" : "#8b5cf6",
       });
     }
     return list;
@@ -183,8 +197,8 @@ function InnerRing() {
     <mesh ref={ringRef}>
       <torusGeometry args={[1.6, 0.02, 16, 100]} />
       <meshStandardMaterial
-        color="#14b8a6"
-        emissive="#14b8a6"
+        color="#22d3ee"
+        emissive="#22d3ee"
         emissiveIntensity={0.5}
         metalness={0.9}
         roughness={0.1}
@@ -205,8 +219,8 @@ function OuterRing() {
     <mesh ref={ringRef} rotation={[Math.PI / 3, 0, 0]}>
       <torusGeometry args={[1.9, 0.015, 16, 100]} />
       <meshStandardMaterial
-        color="#f97316"
-        emissive="#f97316"
+        color="#3b82f6"
+        emissive="#3b82f6"
         emissiveIntensity={0.5}
         metalness={0.9}
         roughness={0.1}
@@ -220,7 +234,7 @@ function FloatingParticles() {
 
   const particles = useMemo(() => {
     const arr = [];
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
       arr.push({
         position: [
           (Math.random() - 0.5) * 8,
@@ -228,7 +242,7 @@ function FloatingParticles() {
           (Math.random() - 0.5) * 8,
         ],
         scale: Math.random() * 0.03 + 0.01,
-        color: i % 2 === 0 ? "#f97316" : "#14b8a6",
+        color: i % 3 === 0 ? "#3b82f6" : i % 3 === 1 ? "#8b5cf6" : "#22d3ee",
       });
     }
     return arr;
@@ -252,11 +266,17 @@ function FloatingParticles() {
 
 export default function HeroCanvas({ mouse }) {
   return (
-    <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
+    <Canvas
+      camera={{ position: [0, 0, 6], fov: 45 }}
+      dpr={[1, 2]}
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: false }}
+      performance={{ min: 0.5 }}
+      frameloop="always"
+    >
       <ambientLight intensity={0.3} />
-      <pointLight position={[5, 5, 5]} intensity={1} color="#f97316" />
-      <pointLight position={[-5, -5, 5]} intensity={0.8} color="#14b8a6" />
-      <pointLight position={[0, 0, 5]} intensity={0.5} color="#ffffff" />
+      <pointLight position={[5, 5, 5]} intensity={1} color="#3b82f6" />
+      <pointLight position={[-5, -5, 5]} intensity={0.8} color="#8b5cf6" />
+      <pointLight position={[0, 0, 5]} intensity={0.5} color="#22d3ee" />
 
       <GlowingSphere />
       <InnerRing />

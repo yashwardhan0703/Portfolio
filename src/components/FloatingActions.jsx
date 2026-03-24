@@ -7,7 +7,7 @@ export default function FloatingActions() {
     <>
       {/* WhatsApp Button (Left) */}
       <motion.a
-        href="https://wa.me/918821991572"
+        href="https://wa.me/918319089168"
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, scale: 0 }}
@@ -23,7 +23,7 @@ export default function FloatingActions() {
 
       {/* LinkedIn Button (Right) */}
       <motion.a
-        href="https://www.linkedin.com/in/vishal-dhakad-3a6a8730a/"
+        href="https://www.linkedin.com/in/yashwardhan-shakya-827578183/"
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, scale: 0 }}
@@ -39,7 +39,7 @@ export default function FloatingActions() {
 
       {/* GitHub Button (Above LinkedIn) */}
       <motion.a
-        href="https://github.com/Vishaldhakad88"
+        href="https://github.com/yashwardhan0703"
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, scale: 0 }}
@@ -55,7 +55,7 @@ export default function FloatingActions() {
 
       {/* Email Button (Above WhatsApp) */}
       <motion.a
-        href="mailto:vishaldhakad1v1@gmail.com"
+        href="mailto:7yashshakya@gmail.com"
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.4 }}

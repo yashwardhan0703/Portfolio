@@ -1,12 +1,18 @@
 import { motion } from "framer-motion";
 import {
-  FaCode,
-  FaRocket,
-  FaLaptopCode,
+  FaAws,
+  FaDocker,
+  FaGitAlt,
+  FaLinux,
   FaGraduationCap,
-  FaBullhorn,
 } from "react-icons/fa";
-import { Target, Sparkles, TrendingUp } from "lucide-react";
+import {
+  SiKubernetes,
+  SiTerraform,
+  SiJenkins,
+  SiGithubactions,
+} from "react-icons/si";
+import { Target, Sparkles, Server, Shield, Activity } from "lucide-react";
 
 export default function AboutPage({ setCurrentPage }) {
   return (
@@ -50,7 +56,7 @@ export default function AboutPage({ setCurrentPage }) {
             animate={{ opacity: 1, y: 0 }}
             className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4"
           >
-            <span className="text-white">Vishal Dhakad</span>
+            <span className="text-white">Yashwardhan Shakya</span>
           </motion.h2>
 
           <motion.p
@@ -59,7 +65,7 @@ export default function AboutPage({ setCurrentPage }) {
             transition={{ delay: 0.1 }}
             className="text-base sm:text-lg bg-gradient-to-r from-orange-400 to-teal-400 bg-clip-text text-transparent font-medium"
           >
-            Developer + Digital Marketer
+            DevOps Engineer | Cloud Infrastructure Specialist
           </motion.p>
 
           <motion.div
@@ -84,32 +90,32 @@ export default function AboutPage({ setCurrentPage }) {
               <p>
                 I am a{" "}
                 <span className="text-orange-400 font-semibold">
-                  dedicated MERN Stack Developer
+                  dedicated DevOps Engineer
                 </span>{" "}
                 and{" "}
                 <span className="text-teal-400 font-semibold">
-                  Digital Marketer
+                  Cloud Infrastructure Specialist
                 </span>{" "}
-                passionate about building modern web applications and growing
-                businesses through strategic marketing campaigns.
+                passionate about automating deployments, building scalable cloud
+                infrastructure, and ensuring reliable CI/CD pipelines.
               </p>
 
               <p>
                 With expertise in{" "}
-                <span className="text-teal-400 font-medium">MongoDB</span>,{" "}
-                <span className="text-orange-400 font-medium">Express.js</span>,{" "}
-                <span className="text-teal-400 font-medium">React.js</span>, and{" "}
-                <span className="text-orange-400 font-medium">Node.js</span>, I
-                create seamless digital experiences. I also run successful{" "}
+                <span className="text-teal-400 font-medium">AWS</span>,{" "}
+                <span className="text-orange-400 font-medium">Docker</span>,{" "}
+                <span className="text-teal-400 font-medium">Kubernetes</span>, and{" "}
+                <span className="text-orange-400 font-medium">Terraform</span>, I
+                design and implement robust cloud infrastructure. I also specialize in{" "}
                 <span className="text-teal-400 font-medium">
-                  Meta/Facebook Ad Campaigns
+                  CI/CD Automation
                 </span>{" "}
-                to help businesses reach their target audience.
+                to streamline development workflows.
               </p>
 
               <p>
-                From responsive UIs to secure APIs and full-featured dashboards,
-                I focus on clean code and real business results.
+                From container orchestration to infrastructure as code and monitoring solutions,
+                I focus on automation, security, and high availability.
               </p>
             </div>
           </div>
@@ -119,27 +125,27 @@ export default function AboutPage({ setCurrentPage }) {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
           {[
             {
-              icon: FaCode,
-              value: "Full Stack",
-              label: "Developer",
+              icon: FaAws,
+              value: "AWS",
+              label: "Cloud Expert",
               color: "orange",
             },
             {
-              icon: FaLaptopCode,
-              value: "MERN",
-              label: "Specialist",
+              icon: SiKubernetes,
+              value: "K8s",
+              label: "Orchestration",
               color: "teal",
             },
             {
-              icon: FaBullhorn,
-              value: "Meta Ads",
-              label: "Expert",
+              icon: SiTerraform,
+              value: "IaC",
+              label: "Specialist",
               color: "orange",
             },
             {
-              icon: FaRocket,
-              value: "Modern",
-              label: "Tech",
+              icon: SiGithubactions,
+              value: "CI/CD",
+              label: "Automation",
               color: "teal",
             },
             {
@@ -206,14 +212,14 @@ export default function AboutPage({ setCurrentPage }) {
               <p className="text-white/70 leading-relaxed text-sm">
                 To grow as a professional{" "}
                 <span className="text-teal-400 font-medium">
-                  Full Stack Developer
+                  DevOps Engineer
                 </span>{" "}
                 &{" "}
                 <span className="text-orange-400 font-medium">
-                  Digital Marketer
+                  Cloud Architect
                 </span>{" "}
-                by building impactful applications and driving business growth
-                through strategic campaigns.
+                by building scalable infrastructure and automating deployment
+                pipelines for modern applications.
               </p>
             </div>
           </div>
@@ -229,26 +235,26 @@ export default function AboutPage({ setCurrentPage }) {
           >
             <div className="flex items-center gap-2 mb-3">
               <div className="w-8 h-8 rounded-lg bg-orange-400/10 flex items-center justify-center">
-                <FaLaptopCode className="text-orange-400 text-sm" />
+                <FaAws className="text-orange-400 text-sm" />
               </div>
-              <h3 className="text-base font-bold text-orange-400">Development</h3>
+              <h3 className="text-base font-bold text-orange-400">Cloud Infrastructure</h3>
             </div>
             <ul className="space-y-2 text-white/60 text-sm">
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-orange-400" />
-                Responsive User Interfaces
+                AWS Cloud Architecture
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-orange-400" />
-                Secure RESTful APIs
+                Infrastructure as Code (Terraform)
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-orange-400" />
-                Dashboards & Admin Panels
+                Container Orchestration (K8s)
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-orange-400" />
-                Full Stack MERN Apps
+                High Availability Systems
               </li>
             </ul>
           </motion.div>
@@ -261,26 +267,26 @@ export default function AboutPage({ setCurrentPage }) {
           >
             <div className="flex items-center gap-2 mb-3">
               <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center">
-                <TrendingUp className="text-teal-400 w-4 h-4" />
+                <SiGithubactions className="text-teal-400 w-4 h-4" />
               </div>
-              <h3 className="text-base font-bold text-teal-400">Marketing</h3>
+              <h3 className="text-base font-bold text-teal-400">CI/CD & Automation</h3>
             </div>
             <ul className="space-y-2 text-white/60 text-sm">
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-teal-400" />
-                Meta/Facebook Ad Campaigns
+                GitHub Actions Pipelines
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-teal-400" />
-                Instagram Marketing
+                Jenkins Automation
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-teal-400" />
-                Lead Generation
+                Docker Containerization
               </li>
               <li className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-teal-400" />
-                ROI-Focused Campaigns
+                Monitoring & Alerting
               </li>
             </ul>
           </motion.div>

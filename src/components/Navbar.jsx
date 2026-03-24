@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2 } from "lucide-react";
+import { Cloud } from "lucide-react";
 
 export default function Navbar({ currentPage, setCurrentPage }) {
   const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
 
   return (
     <nav className="fixed top-0 w-full z-50">
-      <div className="backdrop-blur-2xl bg-black/80 border-b border-white/10">
+      <div className="backdrop-blur-2xl bg-slate-950/80 border-b border-blue-500/20">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo */}
           <motion.div
@@ -41,11 +41,11 @@ export default function Navbar({ currentPage, setCurrentPage }) {
             className="flex items-center gap-3 cursor-pointer"
             onClick={() => scrollToSection("#home", "Home")}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-teal-500 flex items-center justify-center shadow-[0_0_20px_rgba(249,115,22,0.4)]">
-              <Code2 className="text-white w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-500 flex items-center justify-center shadow-[0_0_25px_rgba(59,130,246,0.5)]">
+              <Cloud className="text-white w-5 h-5" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-orange-400 to-teal-400 bg-clip-text text-transparent">
-              Portfolio
+            <span className="text-xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+              DevOps
             </span>
           </motion.div>
 
@@ -55,20 +55,20 @@ export default function Navbar({ currentPage, setCurrentPage }) {
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href, item.name)}
-                className="relative text-white/70 hover:text-white transition cursor-pointer group"
+                className="relative text-slate-300 hover:text-white transition cursor-pointer group"
               >
                 {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-orange-400 to-teal-400 group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 group-hover:w-full transition-all duration-300" />
               </button>
             ))}
           </div>
 
           {/* CTA */}
           <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, shadow: "0_0_35px_rgba(139,92,246,0.5)" }}
             whileTap={{ scale: 0.95 }}
             onClick={() => scrollToSection("#contact", "Contact")}
-            className="hidden md:block px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-teal-500 text-white font-semibold shadow-[0_0_25px_rgba(249,115,22,0.4)] hover:shadow-[0_0_35px_rgba(249,115,22,0.6)] transition-all"
+            className="hidden md:block px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 text-white font-semibold shadow-[0_0_25px_rgba(139,92,246,0.4)] hover:shadow-[0_0_35px_rgba(139,92,246,0.6)] transition-all"
           >
             Hire Me
           </motion.button>
@@ -90,7 +90,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 z-50"
+            className="fixed inset-0 bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 z-50"
           >
             {/* Close Button */}
             <button
@@ -107,7 +107,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 onClick={() => scrollToSection(item.href, item.name)}
-                className="text-white text-2xl hover:text-orange-400 transition"
+                className="text-white text-2xl hover:text-purple-400 transition"
               >
                 {item.name}
               </motion.button>
@@ -118,7 +118,7 @@ export default function Navbar({ currentPage, setCurrentPage }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
               onClick={() => scrollToSection("#contact", "Contact")}
-              className="mt-4 px-8 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-teal-500 text-white font-semibold shadow-lg"
+              className="mt-4 px-8 py-3 rounded-xl bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 text-white font-semibold shadow-[0_0_30px_rgba(139,92,246,0.5)]"
             >
               Hire Me
             </motion.button>

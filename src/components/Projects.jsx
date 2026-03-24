@@ -3,108 +3,100 @@ import { ExternalLink, Github, Folder } from "lucide-react";
 
 const projects = [
   {
-    title: "DR Healthcare Dashboard",
-    category: "Full Stack",
-    desc: "Complete healthcare admin dashboard with authentication, data management, and analytics.",
-    tech: ["React", "Node.js", "MongoDB"],
-    link: "https://dr-two-mu.vercel.app/",
-    color: "orange",
+    title: "AWS Cloud Migration",
+    category: "Cloud Infrastructure",
+    desc: "Migrated legacy infrastructure to AWS with EC2, RDS, S3, and CloudFront achieving 99.99% uptime.",
+    tech: ["AWS", "Terraform", "CloudFormation", "Route53"],
+    link: "#",
+    color: "blue",
   },
   {
-    title: "Acore IT Hub",
-    category: "3D Website",
-    desc: "Modern 3D animated company portfolio with interactive elements and smooth animations.",
-    tech: ["React", "Three.js", "Tailwind"],
-    link: "https://acoreithub3dwebsite.vercel.app/",
-    color: "teal",
+    title: "Kubernetes Cluster Setup",
+    category: "Container Orchestration",
+    desc: "Deployed and managed EKS clusters with auto-scaling, monitoring, and Helm chart deployments.",
+    tech: ["Kubernetes", "EKS", "Helm", "Docker"],
+    link: "#",
+    color: "purple",
   },
   {
-    title: "NearProp Real Estate",
-    category: "Web Platform",
-    desc: "Property listing platform with advanced search filters and property management features.",
-    tech: ["React", "Node.js", "MongoDB"],
-    link: "https://www.nearprop.com/",
-    color: "orange",
+    title: "CI/CD Pipeline Automation",
+    category: "DevOps Automation",
+    desc: "Built end-to-end CI/CD pipelines using GitHub Actions reducing deployment time by 70%.",
+    tech: ["GitHub Actions", "Docker", "AWS", "Terraform"],
+    link: "#",
+    color: "cyan",
   },
   {
-    title: "Draze India",
-    category: "E-Commerce",
-    desc: "Full-featured e-commerce platform with product catalog, cart, and payment integration.",
-    tech: ["React", "Express", "MongoDB"],
-    link: "https://drazeindia.com/",
-    color: "teal",
+    title: "Multi-Cloud Infrastructure",
+    category: "Infrastructure as Code",
+    desc: "Designed multi-cloud infrastructure with Terraform modules for AWS and Azure environments.",
+    tech: ["Terraform", "AWS", "Azure", "Ansible"],
+    link: "#",
+    color: "blue",
   },
   {
-    title: "Gharzo Reality",
-    category: "Real Estate",
-    desc: "Real estate website with property listings, search functionality, and lead management.",
-    tech: ["React", "Node.js", "Tailwind"],
-    link: "https://gharzoreality.com/",
-    color: "orange",
+    title: "Monitoring & Observability Stack",
+    category: "Monitoring",
+    desc: "Implemented Prometheus, Grafana, and ELK stack for comprehensive monitoring and alerting.",
+    tech: ["Prometheus", "Grafana", "ELK", "AlertManager"],
+    link: "#",
+    color: "purple",
   },
   {
-    title: "Sayari Frontend",
-    category: "Frontend",
-    desc: "Beautiful frontend application with modern UI design and smooth user experience.",
-    tech: ["React", "Tailwind", "Framer Motion"],
-    link: "https://frontend-sayari.vercel.app/",
-    color: "teal",
+    title: "Docker Containerization",
+    category: "Containerization",
+    desc: "Containerized microservices applications with Docker and orchestrated with Kubernetes.",
+    tech: ["Docker", "Kubernetes", "Docker Compose", "Helm"],
+    link: "#",
+    color: "cyan",
   },
   {
-    title: "Dhanvi Drivers",
-    category: "Web Application",
-    desc: "Driver management platform with booking system and real-time tracking features.",
-    tech: ["React", "Node.js", "MongoDB"],
-    link: "https://dhanvi-drivers.vercel.app/",
-    color: "orange",
+    title: "Jenkins Pipeline Setup",
+    category: "CI/CD",
+    desc: "Configured Jenkins pipelines for automated build, test, and deployment workflows.",
+    tech: ["Jenkins", "Groovy", "Docker", "Git"],
+    link: "#",
+    color: "blue",
   },
   {
-    title: "Vyan Webs",
-    category: "Portfolio",
-    desc: "Creative web agency portfolio showcasing services and previous work.",
-    tech: ["React", "Tailwind", "Animation"],
-    link: "https://vyanwebs.vercel.app/",
-    color: "teal",
+    title: "Serverless Architecture",
+    category: "Cloud Native",
+    desc: "Built serverless applications using AWS Lambda, API Gateway, and DynamoDB.",
+    tech: ["AWS Lambda", "API Gateway", "DynamoDB", "CloudWatch"],
+    link: "#",
+    color: "purple",
   },
   {
-    title: "JMS Platform",
-    category: "Web Application",
-    desc: "Job management system with user dashboard and application tracking.",
-    tech: ["React", "Express", "MongoDB"],
-    link: "https://jms-omega-khaki.vercel.app/",
-    color: "orange",
+    title: "Ansible Configuration Management",
+    category: "Automation",
+    desc: "Automated server provisioning and configuration management using Ansible playbooks.",
+    tech: ["Ansible", "Linux", "Bash", "AWS"],
+    link: "#",
+    color: "cyan",
   },
   {
-    title: "Agro Shop",
-    category: "E-Commerce",
-    desc: "Agricultural products e-commerce platform with product catalog and ordering system.",
-    tech: ["React", "Node.js", "MongoDB"],
-    link: "https://agro-shop-seven.vercel.app/",
-    color: "teal",
+    title: "Security & Compliance Setup",
+    category: "DevSecOps",
+    desc: "Implemented security best practices with IAM policies, VPC, and security groups.",
+    tech: ["AWS IAM", "VPC", "Security Groups", "Compliance"],
+    link: "#",
+    color: "blue",
   },
   {
-    title: "Finance India",
-    category: "Finance",
-    desc: "Financial services platform with loan calculators and service information.",
-    tech: ["React", "Tailwind", "JavaScript"],
-    link: "https://finace-india.vercel.app/",
-    color: "orange",
+    title: "Database Migration & Backup",
+    category: "Database",
+    desc: "Migrated databases to AWS RDS with automated backups and disaster recovery setup.",
+    tech: ["AWS RDS", "PostgreSQL", "MySQL", "Backup"],
+    link: "#",
+    color: "purple",
   },
   {
-    title: "Dev Kripa Fincorp",
-    category: "Finance",
-    desc: "Financial corporation website with services showcase and client portal.",
-    tech: ["React", "Node.js", "Tailwind"],
-    link: "https://devkripafincrop.vercel.app/",
-    color: "teal",
-  },
-  {
-    title: "Harks Rise",
-    category: "Web Platform",
-    desc: "Business platform with modern design and comprehensive service offerings.",
-    tech: ["React", "Tailwind", "Framer Motion"],
-    link: "https://harksrise.vercel.app/",
-    color: "orange",
+    title: "Load Balancer & Auto Scaling",
+    category: "High Availability",
+    desc: "Configured Application Load Balancers with auto-scaling groups for high availability.",
+    tech: ["AWS ALB", "Auto Scaling", "EC2", "CloudWatch"],
+    link: "#",
+    color: "cyan",
   },
 ];
 
@@ -115,9 +107,9 @@ export default function Projects() {
       className="relative bg-black text-white py-20 sm:py-24 overflow-hidden"
     >
       {/* Background Gradients */}
-      <div className="absolute top-20 left-10 w-72 h-72 sm:w-96 sm:h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute top-20 left-10 w-72 h-72 sm:w-96 sm:h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
       <div
-        className="absolute bottom-20 right-10 w-72 h-72 sm:w-96 sm:h-96 bg-teal-500/10 rounded-full blur-3xl animate-pulse"
+        className="absolute bottom-20 right-10 w-72 h-72 sm:w-96 sm:h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse"
         style={{ animationDelay: "1.5s" }}
       />
 
@@ -137,22 +129,22 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="inline-block mb-4"
         >
-          <span className="text-teal-400 text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-teal-400/10 border border-teal-400/30 shadow-[0_0_15px_rgba(20,184,166,0.2)]">
+          <span className="text-purple-400 text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-purple-400/10 border border-purple-400/30 shadow-[0_0_15px_rgba(139,92,246,0.2)]">
             Portfolio
           </span>
         </motion.div>
 
         {/* Main Heading */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-orange-100 to-teal-200 bg-clip-text text-transparent leading-tight">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent leading-tight">
           Featured{" "}
-          <span className="bg-gradient-to-r from-orange-400 via-teal-400 to-orange-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
             Projects
           </span>
         </h2>
 
         {/* Subheading */}
         <p className="text-sm sm:text-base text-white/60 max-w-xl mx-auto leading-relaxed">
-          A showcase of real-world projects built with modern technologies
+          Real-world DevOps projects showcasing cloud infrastructure & automation
         </p>
 
         {/* Decorative Line */}
@@ -161,7 +153,7 @@ export default function Projects() {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="h-0.5 w-16 mx-auto mt-6 rounded-full bg-gradient-to-r from-orange-500 via-teal-500 to-orange-500"
+          className="h-0.5 w-16 mx-auto mt-6 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500"
         />
       </motion.div>
 
@@ -169,20 +161,28 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 relative z-10">
         {projects.map((project, i) => {
           const colorClasses =
-            project.color === "orange"
+            project.color === "blue"
               ? {
-                  badge: "text-orange-400 bg-orange-400/10 border-orange-400/20",
-                  hover: "hover:border-orange-400/40",
-                  shadow: "hover:shadow-[0_20px_50px_rgba(249,115,22,0.12)]",
-                  glow: "bg-gradient-to-br from-orange-500/5 via-orange-500/5 to-transparent",
-                  line: "via-orange-500/50",
+                  badge: "text-blue-400 bg-blue-400/10 border-blue-400/20",
+                  hover: "hover:border-blue-400/40",
+                  shadow: "hover:shadow-[0_20px_50px_rgba(59,130,246,0.12)]",
+                  glow: "bg-gradient-to-br from-blue-500/5 via-blue-500/5 to-transparent",
+                  line: "via-blue-500/50",
+                }
+              : project.color === "purple"
+              ? {
+                  badge: "text-purple-400 bg-purple-400/10 border-purple-400/20",
+                  hover: "hover:border-purple-400/40",
+                  shadow: "hover:shadow-[0_20px_50px_rgba(139,92,246,0.12)]",
+                  glow: "bg-gradient-to-br from-purple-500/5 via-purple-500/5 to-transparent",
+                  line: "via-purple-500/50",
                 }
               : {
-                  badge: "text-teal-400 bg-teal-400/10 border-teal-400/20",
-                  hover: "hover:border-teal-400/40",
-                  shadow: "hover:shadow-[0_20px_50px_rgba(20,184,166,0.12)]",
-                  glow: "bg-gradient-to-br from-teal-500/5 via-teal-500/5 to-transparent",
-                  line: "via-teal-500/50",
+                  badge: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
+                  hover: "hover:border-cyan-400/40",
+                  shadow: "hover:shadow-[0_20px_50px_rgba(34,211,238,0.12)]",
+                  glow: "bg-gradient-to-br from-cyan-500/5 via-cyan-500/5 to-transparent",
+                  line: "via-cyan-500/50",
                 };
 
           return (
@@ -264,7 +264,7 @@ export default function Projects() {
         className="text-center mt-12"
       >
         <motion.a
-          href="https://github.com/Vishaldhakad88"
+          href="https://github.com/yashwardhan0703"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.05 }}

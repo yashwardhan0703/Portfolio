@@ -1,97 +1,121 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  FaHtml5,
-  FaCss3Alt,
-  FaReact,
-  FaNodeJs,
+  FaAws,
+  FaDocker,
   FaGitAlt,
   FaGithub,
-  FaFacebook,
-  FaInstagram,
+  FaLinux,
+  FaPython,
 } from "react-icons/fa";
 import {
-  SiJavascript,
-  SiExpress,
-  SiMongodb,
-  SiTailwindcss,
-  SiPostman,
-  SiGoogleads,
-  SiMeta,
+  SiKubernetes,
+  SiTerraform,
+  SiAnsible,
+  SiJenkins,
+  SiGithubactions,
+  SiPrometheus,
+  SiGrafana,
+  SiAmazonec2,
+  SiAmazoncloudwatch,
+  SiRedis,
+  SiNginx,
 } from "react-icons/si";
 import {
-  Layout,
+  Cloud,
   Server,
-  Database,
+  Shield,
   Wrench,
   Zap,
   CheckCircle,
   TrendingUp,
   Target,
+  Database,
+  Activity,
 } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Frontend Development",
-    icon: Layout,
-    color: "orange",
+    title: "Cloud Platforms",
+    icon: Cloud,
+    color: "blue",
     skills: [
-      { name: "HTML5", icon: FaHtml5 },
-      { name: "CSS3", icon: FaCss3Alt },
-      { name: "JavaScript (ES6+)", icon: SiJavascript },
-      { name: "React.js", icon: FaReact },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "AWS (EC2, S3, RDS)", icon: FaAws },
+      { name: "AWS Lambda", icon: FaAws },
+      { name: "CloudWatch", icon: SiAmazoncloudwatch },
+      { name: "VPC & IAM", icon: FaAws },
     ],
-    description: "Responsive & Mobile-First Design with Modern UI",
+    description: "Cloud Infrastructure Design & Management",
   },
   {
-    title: "Backend Development",
+    title: "Containerization",
     icon: Server,
-    color: "teal",
+    color: "purple",
     skills: [
-      { name: "Node.js", icon: FaNodeJs },
-      { name: "Express.js", icon: SiExpress },
+      { name: "Docker", icon: FaDocker },
+      { name: "Kubernetes", icon: SiKubernetes },
+      { name: "Docker Compose", icon: FaDocker },
+      { name: "Helm Charts", icon: SiKubernetes },
     ],
-    description: "REST API, Authentication & MVC Architecture",
+    description: "Container Orchestration & Management",
   },
   {
-    title: "Database",
-    icon: Database,
-    color: "orange",
-    skills: [{ name: "MongoDB", icon: SiMongodb }],
-    description: "MongoDB & Mongoose for scalable data",
-  },
-  {
-    title: "Digital Marketing",
-    icon: TrendingUp,
-    color: "teal",
+    title: "CI/CD & Automation",
+    icon: Zap,
+    color: "cyan",
     skills: [
-      { name: "Meta Ads", icon: SiMeta },
-      { name: "Facebook Ads", icon: FaFacebook },
-      { name: "Instagram Ads", icon: FaInstagram },
-      { name: "Google Ads", icon: SiGoogleads },
+      { name: "GitHub Actions", icon: SiGithubactions },
+      { name: "Jenkins", icon: SiJenkins },
+      { name: "GitLab CI", icon: FaGitAlt },
+      { name: "ArgoCD", icon: FaGitAlt },
     ],
-    description: "Meta Campaigns, PPC & Social Media Marketing",
+    description: "Pipeline Automation & Continuous Deployment",
   },
   {
-    title: "Tools & Workflow",
+    title: "Infrastructure as Code",
+    icon: Target,
+    color: "blue",
+    skills: [
+      { name: "Terraform", icon: SiTerraform },
+      { name: "Ansible", icon: SiAnsible },
+      { name: "CloudFormation", icon: FaAws },
+      { name: "Pulumi", icon: FaPython },
+    ],
+    description: "IaC & Configuration Management",
+  },
+  {
+    title: "Monitoring & Logging",
+    icon: Activity,
+    color: "purple",
+    skills: [
+      { name: "Prometheus", icon: SiPrometheus },
+      { name: "Grafana", icon: SiGrafana },
+      { name: "ELK Stack", icon: Database },
+      { name: "CloudWatch", icon: SiAmazoncloudwatch },
+    ],
+    description: "Observability & Performance Monitoring",
+  },
+  {
+    title: "Tools & Scripting",
     icon: Wrench,
-    color: "orange",
+    color: "cyan",
     skills: [
-      { name: "Git", icon: FaGitAlt },
-      { name: "GitHub", icon: FaGithub },
-      { name: "Postman", icon: SiPostman },
+      { name: "Git & GitHub", icon: FaGithub },
+      { name: "Linux/Unix", icon: FaLinux },
+      { name: "Bash Scripting", icon: FaLinux },
+      { name: "Python", icon: FaPython },
     ],
-    description: "Version Control & API Testing",
+    description: "Version Control & Automation Scripting",
   },
 ];
 
 const keyStrengths = [
-  "Full Stack Web Application Development",
-  "Dashboard & Admin Panel Development",
-  "Meta & Facebook Campaign Management",
-  "Clean & Scalable Code Structure",
-  "Performance Optimization",
+  "Cloud Infrastructure Design & Migration",
+  "CI/CD Pipeline Implementation",
+  "Kubernetes Cluster Management",
+  "Infrastructure as Code (Terraform)",
+  "Monitoring & Observability Setup",
+  "Security Best Practices & Compliance",
 ];
 
 export default function Skills() {
@@ -130,14 +154,14 @@ export default function Skills() {
           </h2>
 
           <p className="text-white/60 max-w-xl mx-auto text-sm sm:text-base">
-            MERN Stack Development + Digital Marketing expertise
+            DevOps, Cloud Infrastructure & Automation expertise
           </p>
 
           <motion.div
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
-            className="h-0.5 w-20 mx-auto mt-6 rounded-full bg-gradient-to-r from-orange-500 via-teal-500 to-orange-500"
+            className="h-0.5 w-20 mx-auto mt-6 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500"
           />
         </motion.div>
 
@@ -147,20 +171,28 @@ export default function Skills() {
             const CategoryIcon = category.icon;
             const isHovered = hoveredCategory === i;
             const colorClasses =
-              category.color === "orange"
+              category.color === "blue"
                 ? {
-                    border: "border-orange-400/50",
-                    shadow: "shadow-[0_0_25px_rgba(249,115,22,0.25)]",
-                    text: "text-orange-400",
-                    bg: "bg-orange-400/10",
-                    glow: "bg-[radial-gradient(circle,rgba(249,115,22,0.15),transparent_70%)]",
+                    border: "border-blue-400/50",
+                    shadow: "shadow-[0_0_25px_rgba(59,130,246,0.25)]",
+                    text: "text-blue-400",
+                    bg: "bg-blue-400/10",
+                    glow: "bg-[radial-gradient(circle,rgba(59,130,246,0.15),transparent_70%)]",
+                  }
+                : category.color === "purple"
+                ? {
+                    border: "border-purple-400/50",
+                    shadow: "shadow-[0_0_25px_rgba(139,92,246,0.25)]",
+                    text: "text-purple-400",
+                    bg: "bg-purple-400/10",
+                    glow: "bg-[radial-gradient(circle,rgba(139,92,246,0.15),transparent_70%)]",
                   }
                 : {
-                    border: "border-teal-400/50",
-                    shadow: "shadow-[0_0_25px_rgba(20,184,166,0.25)]",
-                    text: "text-teal-400",
-                    bg: "bg-teal-400/10",
-                    glow: "bg-[radial-gradient(circle,rgba(20,184,166,0.15),transparent_70%)]",
+                    border: "border-cyan-400/50",
+                    shadow: "shadow-[0_0_25px_rgba(34,211,238,0.25)]",
+                    text: "text-cyan-400",
+                    bg: "bg-cyan-400/10",
+                    glow: "bg-[radial-gradient(circle,rgba(34,211,238,0.15),transparent_70%)]",
                   };
 
             return (
@@ -173,12 +205,10 @@ export default function Skills() {
                 onMouseEnter={() => setHoveredCategory(i)}
                 onMouseLeave={() => setHoveredCategory(null)}
                 whileHover={{
-                  y: -8,
-                  rotateX: 4,
-                  rotateY: -4,
+                  y: -4,
+                  scale: 1.02,
                 }}
-                style={{ transformStyle: "preserve-3d" }}
-                className={`relative p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 transition-all duration-400 ${
+                className={`relative p-5 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 transition-all duration-300 ${
                   isHovered
                     ? `${colorClasses.border} ${colorClasses.shadow}`
                     : ""
@@ -194,7 +224,7 @@ export default function Skills() {
                 {/* Icon */}
                 <div
                   className={`relative w-11 h-11 rounded-lg mb-4 flex items-center justify-center ${colorClasses.bg} transition-transform duration-300 ${
-                    isHovered ? "scale-110" : ""
+                    isHovered ? "scale-105" : ""
                   }`}
                 >
                   <CategoryIcon className={`${colorClasses.text} w-5 h-5`} />
@@ -237,17 +267,16 @@ export default function Skills() {
           viewport={{ once: true }}
           className="relative p-8 rounded-2xl bg-gradient-to-br from-white/5 to-transparent backdrop-blur-xl border border-white/10"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(249,115,22,0.05),transparent_70%)] rounded-2xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.05),transparent_70%)] rounded-2xl" />
 
           <div className="relative grid md:grid-cols-2 gap-8 items-center">
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Zap className="text-orange-400 w-5 h-5" />
+                <Zap className="text-purple-400 w-5 h-5" />
                 <h3 className="text-xl font-bold">Key Strengths</h3>
               </div>
               <p className="text-white/60 text-sm">
-                Result-driven developer & marketer delivering real business
-                value.
+                Result-driven DevOps engineer delivering reliable & scalable infrastructure.
               </p>
             </div>
 
@@ -259,9 +288,9 @@ export default function Skills() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="flex items-center gap-2 p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-teal-400/30 transition-colors"
+                  className="flex items-center gap-2 p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-purple-400/30 transition-colors"
                 >
-                  <CheckCircle className="text-teal-400 w-4 h-4 flex-shrink-0" />
+                  <CheckCircle className="text-purple-400 w-4 h-4 flex-shrink-0" />
                   <span className="text-white/70 text-sm">{strength}</span>
                 </motion.div>
               ))}
